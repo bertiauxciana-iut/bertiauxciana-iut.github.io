@@ -1,0 +1,185 @@
+/* ===== Personnalisation du portfolio (chargé après main.css) ===== */
+
+/* --- Fond : peinture façon « Impression, soleil levant » (Monet) ---
+   Pour utiliser la vraie peinture : déposez une image nommée images/monet.jpg
+   (elle passera automatiquement devant monet.svg).
+   Pour un fond plus ou moins marqué, changez la valeur 0.35 (0 = couleurs pleines, 1 = fond blanc). */
+body {
+	background-color: #f8e8dc;
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)),
+		url("../../images/monet.jpg"),
+		url("../../images/monet.svg");
+	background-size: auto, cover, cover;
+	background-position: center, center, center;
+	background-repeat: no-repeat, no-repeat, no-repeat;
+	background-attachment: fixed, fixed, fixed;
+}
+#wrapper > .bg { display: none; }
+
+/* --- Intro et logo : texte foncé pour rester lisible sur fond pastel --- */
+#intro, #intro h1, #intro p, #header .logo, #header a { color: #4a3f5c; }
+#intro .button { box-shadow: inset 0 0 0 2px #4a3f5c; color: #4a3f5c !important; }
+#intro .button:hover { background-color: rgba(255, 255, 255, 0.6); }
+
+/* --- Menu du haut : fond clair + texte foncé bien visible --- */
+#nav {
+	background: rgba(255, 255, 255, 0.88);
+	color: #4a3f5c;
+	padding: 0 1rem 0 0;
+}
+#nav ul.links { flex-wrap: nowrap; }
+#nav ul.links li { flex: 1 1 auto; display: flex; }
+#nav ul.links li a {
+	color: #4a3f5c;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	width: 100%;
+	padding: 0 0.7rem;
+	font-size: 0.62rem;
+	line-height: 1.25;
+	letter-spacing: 0.04em;
+}
+#nav ul.links li a:hover { background-color: #f9dfe6; color: #4a3f5c !important; }
+#nav ul.links li.active { background-color: #f9dfe6; }
+#nav ul.links li.active a, #nav ul.links li.active a:hover { color: #4a3f5c !important; }
+#nav ul.icons li a { color: #4a3f5c; }
+
+/* --- Photo de profil --- */
+.photo-profil { text-align: center; margin-bottom: 1.5rem; }
+.photo-profil img { width: 200px; height: 200px; object-fit: cover; object-position: 50% 40%; border-radius: 50%; border: 4px solid #f9dfe6; box-shadow: 0 6px 18px rgba(74, 63, 92, 0.18); }
+
+/* --- Cartes Google Maps --- */
+.carte { margin: 0 0 3rem 0; }
+.carte h3 { margin-bottom: 1rem; }
+.carte iframe {
+	display: block;
+	width: 100%;
+	height: 350px;
+	border: 0;
+	border-radius: 8px;
+}
+
+/* --- Sections compactes de la page d'accueil (à propos, compétences, galerie) --- */
+#main > .post.compact { padding: 3rem 4rem 2.5rem 4rem; }
+#main > .post.compact header.major > h2 { font-size: 2.6rem; margin: 0 0 1.25rem 0; }
+#main > .post.compact header.major > .date { margin-top: 0; }
+#main > .post.compact header.major > p { margin: 0; }
+#main > .post.compact header.major { margin-bottom: 0; }
+#main > #apropos { padding-top: 2.5rem; }
+#main > .post.galerie { padding-bottom: 2rem; }
+
+.apropos-texte { max-width: 46rem; margin: 0 auto 1.25rem auto; }
+
+/* Mots-clés (qualités) */
+ul.chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 0; padding: 0; }
+ul.chips li { padding: 0.35rem 1.1rem; margin: 0; border-radius: 999px; background: #f9dfe6; color: #4a3f5c; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* Grille de compétences */
+ul.competences { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 1.75rem 0; padding: 0; }
+ul.competences li { margin: 0; padding: 1.1rem 1rem; background: rgba(249, 223, 230, 0.35); border: 1px solid #f3d3dc; border-radius: 8px; text-align: center; }
+ul.competences li h3 { font-size: 0.72rem; letter-spacing: 0.1em; margin: 0 0 0.45rem 0; color: #4a3f5c; }
+ul.competences li p { font-size: 0.85rem; line-height: 1.5; margin: 0; }
+.post.compact ul.actions { margin-bottom: 0; }
+
+@media screen and (max-width: 980px) {
+	ul.competences { grid-template-columns: repeat(2, 1fr); }
+}
+@media screen and (max-width: 736px) {
+	#main > .post.compact { padding: 2.5rem 1.5rem 2rem 1.5rem; }
+	#main > .post.compact header.major > h2 { font-size: 2rem; }
+	ul.competences { grid-template-columns: 1fr; }
+}
+
+/* --- Galerie de projets : miniatures et documents --- */
+.posts .miniatures { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 1.25rem 0 0 0; }
+.posts .miniatures a { display: block; border: 0; line-height: 0; }
+.posts .miniatures img { display: block; width: 64px; height: 64px; object-fit: cover; border-radius: 6px; border: 2px solid #f9dfe6; box-shadow: 0 2px 6px rgba(74, 63, 92, 0.15); transition: transform 0.2s ease; }
+.posts .miniatures a:hover img { transform: scale(1.08); }
+
+.posts ul.docs { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 1.25rem 0 0 0; padding: 0; }
+.posts ul.docs li { margin: 0; padding: 0; }
+.posts ul.docs li a { display: inline-block; padding: 0.35rem 1rem; border-radius: 999px; border: 0; background: #f9dfe6; color: #4a3f5c; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.5; }
+.posts ul.docs li a:hover { background: #f3c9d5; }
+
+/* --- Images principales de la galerie : toutes de la même taille --- */
+.posts > article > a.image.fit { display: block; cursor: zoom-in; }
+.posts > article > a.image.fit img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center top; }
+.posts .miniatures a { cursor: zoom-in; }
+
+/* --- Visionneuse (image en entier) --- */
+.lightbox { display: none; position: fixed; inset: 0; z-index: 100000; background: rgba(40, 32, 52, 0.88); align-items: center; justify-content: center; padding: 2rem; cursor: zoom-out; }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); background: #fff; }
+.lightbox-close { position: absolute; top: 0.75rem; right: 1.25rem; width: 2.5rem; height: 2.5rem; padding: 0; background: none; border: 0; box-shadow: none; color: #fff; font-size: 2.2rem; line-height: 1; cursor: pointer; }
+
+/* --- Présentation éditoriale des onglets secondaires --- */
+#main > .post.featured.content-card, #main > .post.featured.study-card { text-align: left; }
+#main .content-heading, #main .content-card header.major, #main .study-card header.major { text-align: center; }
+#main .content-card header.major p, #main .study-card .study-copy, #main .content-card .page-copy { max-width: 58rem; margin-left: auto; margin-right: auto; text-align: left; }
+#main .study-card h3, #main .content-card h3 { color: #4a3f5c; margin-top: 1.8rem; margin-bottom: .65rem; }
+#main .study-card .study-copy { margin-bottom: 1rem; }
+#main .study-card a:not(.image) { color: #80536c; border-bottom-color: #d7aabb; font-weight: 600; }
+#main .study-card a:not(.image):hover { color: #4a3f5c; }
+.experience-list { display: flex; flex-direction: column; gap: 2rem; }
+.experience-intro { max-width: 58rem; margin: 0 auto 2.5rem !important; text-align: left; }
+.experience-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr); gap: 2rem; align-items: center; padding: 2rem; background: rgba(249,223,230,.22); border: 1px solid rgba(215,170,187,.5); border-radius: 12px; text-align: left; }
+.experience-row.image-left { grid-template-columns: minmax(260px, .9fr) minmax(0, 1.1fr); }
+.experience-copy h3 { margin: 0 0 1rem; color: #4a3f5c; font-size: 1.15rem; }
+.experience-copy p { margin: 0; font-size: .92rem; line-height: 1.8; }
+.experience-photos { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.experience-photo { display: block; border: 0; overflow: hidden; border-radius: 9px; background: #f9dfe6; }
+.experience-photo img { display: block; width: 100%; height: 210px; object-fit: cover; transition: transform .25s ease; }
+.experience-photo:hover img { transform: scale(1.04); }
+.travel-list { display: flex; flex-direction: column; gap: 1.5rem; }
+.travel-card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr); gap: 1.75rem; align-items: center; padding: 1.75rem; border: 1px solid rgba(215,170,187,.55); border-radius: 12px; background: rgba(249,223,230,.2); text-align: left; }
+.travel-copy h3 { color: #4a3f5c; margin: 0 0 .75rem; font-size: 1.2rem; }
+.travel-copy p { margin: 0; font-size: .9rem; line-height: 1.75; }
+.travel-carousel { min-width: 0; padding: .8rem; border-radius: 10px; background: rgba(255,255,255,.55); border: 1px dashed #c99bad; }
+.travel-carousel-track { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .5rem; }
+.travel-photo-slot { min-height: 115px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; padding: .5rem; border: 1px dashed #c99bad; border-radius: 7px; color: #806174; background: rgba(249,223,230,.45); text-align: center; font-size: .62rem; letter-spacing: .04em; }
+.travel-photo-slot .slot-icon { font-size: 1.4rem; line-height: 1; }
+.carousel-note { margin: .55rem 0 0; text-align: center; color: #806174; font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; }
+@media screen and (max-width: 800px) { .experience-row, .experience-row.image-left, .travel-card { grid-template-columns: 1fr; padding: 1.25rem; gap: 1.2rem; } .experience-row.image-left .experience-photos { order: 2; } .experience-row.image-left .experience-copy { order: 1; } .experience-photo img { height: 170px; } .travel-photo-slot { min-height: 90px; } }
+@media screen and (max-width: 480px) { .experience-photos { grid-template-columns: 1fr 1fr; } .travel-carousel-track { grid-template-columns: 1fr 1fr; } .travel-photo-slot:last-child { display: none; } }
+
+/* --- Photos intégrées aux galeries de voyages --- */
+.travel-photo { display: block; min-width: 0; overflow: hidden; border: 0; border-radius: 7px; line-height: 0; background: #f9dfe6; }
+.travel-photo img { display: block; width: 100%; height: 145px; object-fit: cover; transition: transform .25s ease; }
+.travel-photo:hover img { transform: scale(1.05); }
+@media screen and (max-width: 800px) { .travel-photo img { height: 125px; } }
+@media screen and (max-width: 480px) { .travel-photo img { height: 110px; } }
+
+
+/* --- Galerie : textes repliés avec lecture progressive --- */
+.posts > article .project-description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin-bottom: .65rem; text-align: left; }
+.posts > article .project-description.is-expanded { display: block; overflow: visible; }
+.posts > article .read-more { display: inline-block; height: auto; min-height: 0; padding: .55rem 1.15rem; margin: .15rem 0 0; border-radius: 999px; background: #f9dfe6; box-shadow: none; color: #4a3f5c !important; border: 1px solid rgba(201,155,173,.65); font-size: .68rem; letter-spacing: .08em; line-height: 1.5; cursor: pointer; }
+.posts > article .read-more:hover { background: #f3c9d5; transform: translateY(-1px); }
+
+/* --- Mise en page éditoriale des pages études / projet / matières --- */
+#main > .post.featured.study-card { padding: 3rem 3.25rem; }
+#main .study-card header.major { text-align: left; }
+#main .study-card .date, #main .content-card .date { display: inline-block; margin-bottom: 1.2rem; }
+#main .study-card .study-section { max-width: 62rem; margin: 1.6rem auto 0; padding: 1.6rem 1.8rem; border: 1px solid rgba(215,170,187,.48); border-radius: 12px; background: linear-gradient(135deg, rgba(249,223,230,.38), rgba(255,255,255,.72)); text-align: left; }
+#main .study-card .study-section-primary { margin-top: .8rem; }
+#main .study-card .study-section h2 { margin: 0 0 1.25rem; text-align: left; }
+#main .study-card .study-section h3 { margin-top: 0; padding-bottom: .65rem; border-bottom: 1px solid rgba(215,170,187,.55); }
+#main .study-card .study-copy { max-width: none; margin: 0 0 1rem; line-height: 1.85; }
+#main .study-card .study-copy:last-child { margin-bottom: 0; }
+#main > .post.featured.content-card { padding: 3rem 3.25rem; }
+#main .content-card header.major { text-align: center; }
+#main .content-card header.major h2 { margin-bottom: 1.5rem; }
+#main .content-card .page-copy { max-width: 60rem; margin: 0 auto; padding: 2rem 2.2rem; border-left: 3px solid #c99bad; border-radius: 0 12px 12px 0; background: linear-gradient(135deg, rgba(249,223,230,.42), rgba(255,255,255,.78)); font-size: .94rem; line-height: 2; text-align: left; white-space: pre-line; }
+@media screen and (max-width: 736px) { #main > .post.featured.study-card, #main > .post.featured.content-card { padding: 2rem 1.25rem; } #main .study-card .study-section { padding: 1.2rem; } #main .content-card .page-copy { padding: 1.25rem; line-height: 1.85; } }
+
+
+/* --- Vidéo de présentation sur l’onglet Portfolio uniquement --- */
+#main > .video-portfolio { padding-top: 2.5rem; }
+.video-portfolio header.major { margin-bottom: 1.5rem; }
+.video-portfolio header.major > p { margin: .25rem 0 0; }
+.video-portfolio-frame { max-width: 58rem; margin: 0 auto; padding: .65rem; border: 1px solid rgba(201,155,173,.65); border-radius: 14px; background: linear-gradient(135deg, rgba(249,223,230,.55), rgba(255,255,255,.9)); box-shadow: 0 12px 30px rgba(74,63,92,.12); }
+.video-portfolio-frame video { display: block; width: 100%; max-height: 34rem; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 9px; background: #171522; }
+@media screen and (max-width: 736px) { .video-portfolio-frame { padding: .35rem; } .video-portfolio-frame video { max-height: none; } }
