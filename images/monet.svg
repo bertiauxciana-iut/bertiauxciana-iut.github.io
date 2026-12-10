@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fb4c7"/>
+      <stop offset="0.45" stop-color="#c9c3c9"/>
+      <stop offset="0.62" stop-color="#f3cfb5"/>
+      <stop offset="0.64" stop-color="#9db3c2"/>
+      <stop offset="1" stop-color="#6f8ea6"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.62" cy="0.5" r="0.35">
+      <stop offset="0" stop-color="#ffd9a8" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="pinceau" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="45"/>
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#ciel)"/>
+  <g filter="url(#pinceau)">
+    <rect x="0" y="0" width="1600" height="620" fill="url(#halo)"/>
+    <ellipse cx="1000" cy="470" rx="170" ry="60" fill="#e8a27c" opacity="0.35"/>
+    <circle cx="1000" cy="450" r="62" fill="#f08a4b"/>
+    <circle cx="1000" cy="450" r="48" fill="#f6a35d" opacity="0.8"/>
+    <!-- reflets sur l'eau -->
+    <g fill="#f2a572" opacity="0.7">
+      <rect x="930" y="640" width="150" height="16" rx="8"/>
+      <rect x="900" y="680" width="210" height="18" rx="9"/>
+      <rect x="950" y="725" width="120" height="16" rx="8"/>
+      <rect x="915" y="770" width="180" height="18" rx="9"/>
+      <rect x="960" y="820" width="100" height="14" rx="7"/>
+    </g>
+    <g fill="#e9c1a6" opacity="0.55">
+      <rect x="200" y="660" width="260" height="14" rx="7"/>
+      <rect x="1180" y="700" width="300" height="14" rx="7"/>
+      <rect x="300" y="780" width="340" height="16" rx="8"/>
+    </g>
+    <!-- silhouettes de bateaux et de port -->
+    <g fill="#5d7388" opacity="0.8">
+      <path d="M470 700 q70 40 150 0 l-20 -20 h-110z"/>
+      <path d="M1210 735 q60 30 120 0 l-15 -15 h-90z"/>
+      <rect x="540" y="610" width="6" height="70"/>
+    </g>
+    <g fill="#8aa0b3" opacity="0.7">
+      <rect x="40" y="560" width="220" height="70" rx="20"/>
+      <rect x="1350" y="565" width="240" height="60" rx="20"/>
+    </g>
+  </g>
+</svg>
